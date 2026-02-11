@@ -9,11 +9,16 @@ import Homme from './Component/Homme';
 import Login from './Component/Login';
 import Signup from './Component/Signup';
 import AuthProvider from './conTextAPI/AuthProvider';
+import Orders from './Component/Orders';
+import PrivateRoute from './Routes/PrivateRoute';
+import ErrorBoundary from './Layout/ErrorBoundary';
+import Profile from './Component/Profile';
 
 const router = createBrowserRouter([
   {
     path: "/",
     Component: Root,
+    errorElement: <ErrorBoundary></ErrorBoundary>,
     children: [
       {
         index: true,
@@ -26,7 +31,19 @@ const router = createBrowserRouter([
       {
         path: 'register',
         Component: Signup
-      }
+      },
+      {
+        path: 'orders',
+        element: <PrivateRoute>
+          <Orders></Orders>
+        </PrivateRoute>,
+      },
+      {
+        path: 'profile',
+        element: <PrivateRoute>
+          <Profile></Profile>
+        </PrivateRoute>,
+      },
     ]
   },
 ]);

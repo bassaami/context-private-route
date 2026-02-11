@@ -1,5 +1,5 @@
 import React, { use, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../conTextAPI/AuthContext';
 // import { createUserWithEmailAndPassword } from "firebase/auth"
 // import { auth } from '../firebase.init';
@@ -8,11 +8,12 @@ const Signup = () => {
 
     const { createUser } = use(AuthContext)
     // console.log(userInfo);
-
+const navigate = useNavigate()
     // 1. State management for input fields
     const [email, setEmail] = useState('');
     const [namee, setNamee] = useState('');
     const [password, setPassword] = useState('');
+const [showPass, setShowPass] = useState(false)
 
     const handleSubmit = (e) => {
         e.preventDefault(); // Prevents the page from refreshing
@@ -22,12 +23,15 @@ const Signup = () => {
         alert(`Signed up as: ${email}`);
 
         // create user
-        createUser(email, password).then((userCredential) => {
-            // Signed up 
-            const user = userCredential.user;
-            console.log(user);
-            // ...
-        }).catch((error) => {
+        createUser(email, password)
+            .then((userCredential) => {
+                // Signed up 
+                const user = userCredential.user;
+                console.log(user);
+                // ...
+                navigate('/profile')
+            })
+            .catch((error) => {
                 console.log(error);
                 // const errorCode = error.code;
                 // const errorMessage = error.message;
@@ -53,7 +57,7 @@ const Signup = () => {
                         required
                     />
                 </div>
-                <div className="mb-4">
+                < div className="mb-4">
                     <label className="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">Email Address</label>
                     <input
                         type="email"
@@ -65,16 +69,23 @@ const Signup = () => {
                     />
                 </div>
 
-                <div className="mb-6">
+                <div className="mb-6 relative">
                     <label className="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">Password</label>
                     <input
-                        type="password"
+                        type={showPass ? "text" : "password"}
                         className="w-full rounded-md border border-gray-300 p-2 bg-white dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
                         placeholder="••••••••"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
                     />
+                    <button
+                  onClick={() => { setShowPass(!showPass) }}
+                  className='top-9 right-2 absolute dark:text-white p-1 border'>
+                  {
+                    showPass ? "Hide" : "Show"
+                  }
+                </button>
                 </div>
 
                 <button
