@@ -7,7 +7,7 @@ const PrivateRoute = ({ children }) => {
     const { user, loading } = use(AuthContext)
 
     let location = useLocation()
-    console.log(location);
+    // console.log(location);
 
     if(loading){ return <div class="my-50 bg-slate-900 p-12 rounded-3xl flex flex-col items-center justify-center space-y-8 shadow-2xl overflow-hidden">
             <h2 class="text-white text-xl font-semibold">Big Infinity Spin</h2>

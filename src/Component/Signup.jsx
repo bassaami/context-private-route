@@ -7,7 +7,9 @@ import { AuthContext } from '../conTextAPI/AuthContext';
 const Signup = () => {
 
     const { createUser } = use(AuthContext)
+    const { labelll, bttn1, inpputt } = use(AuthContext)
     // console.log(userInfo);
+    
 const navigate = useNavigate()
     // 1. State management for input fields
     const [email, setEmail] = useState('');
@@ -39,6 +41,8 @@ const [showPass, setShowPass] = useState(false)
             });
     };
 
+    
+
     return (
         <div className="flex min-h-screen items-center justify-center bg-gray-100 dark:bg-gray-900 transition-colors">
             <form
@@ -48,20 +52,20 @@ const [showPass, setShowPass] = useState(false)
                 <h2 className="mb-6 text-center text-2xl font-bold text-gray-800 dark:text-white">Sign UP</h2>
 
                 <div className="mb-4">
-                    <label className="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">Your Name</label>
+                    <label className= {labelll}>Your Name</label>
                     <input
                         type="text"
-                        className="w-full rounded-md border border-gray-300 p-2 bg-white dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                        className= {inpputt}
                         placeholder="your name"
                         onChange={(e) => setNamee(e.target.value)}
                         required
                     />
                 </div>
                 < div className="mb-4">
-                    <label className="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">Email Address</label>
+                    <label className= {labelll}>Email Address</label>
                     <input
                         type="email"
-                        className="w-full rounded-md border border-gray-300 p-2 bg-white dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                        className= {inpputt}
                         placeholder="you@example.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
@@ -73,7 +77,7 @@ const [showPass, setShowPass] = useState(false)
                     <label className="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">Password</label>
                     <input
                         type={showPass ? "text" : "password"}
-                        className="w-full rounded-md border border-gray-300 p-2 bg-white dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                        className= {inpputt}
                         placeholder="••••••••"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
@@ -90,7 +94,7 @@ const [showPass, setShowPass] = useState(false)
 
                 <button
                     type="submit"
-                    className="w-full rounded-md bg-blue-600 py-2 font-semibold text-white transition hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400"
+                    className= {bttn1}
                 >
                     Sign Up
                 </button>

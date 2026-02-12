@@ -7,7 +7,7 @@ const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const { loginUser } = use(AuthContext)
+  const { loginUser, GoogleSigninnn, labelll, bttn1, inpputt } = use(AuthContext)
 
   const navigate = useNavigate()
 
@@ -22,7 +22,7 @@ const Login = () => {
     loginUser(email, password)
       .then((result) => {
         console.log(result.user);
-        navigate('/orders')
+        navigate(location?.state ||'/orders')
 
       })
       .catch((error) => {
@@ -31,6 +31,31 @@ const Login = () => {
       })
 
   };
+
+  let bttng = "flex items-center justify-center gap-3 bg-white border border-gray-300 rounded-lg mt-4 mx-auto px-6 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-500  "
+// google login
+  let handleGoogleLogin = () => {
+GoogleSigninnn().then((result) => {
+    // This gives you a Google Access Token. You can use it to access the Google API.
+    console.log(result.user);
+    // const token = credential.accessToken;
+    // The signed-in user info.
+    // const user = result.user;
+    // IdP data available using getAdditionalUserInfo(result)
+    // ...
+  }).catch((error) => {
+    // Handle Errors here.
+    // const errorCode = error.code;
+    // const errorMessage = error.message;
+    // The email of the user's account used.
+    // const email = error.customData.email;
+    // The AuthCredential type that was used.
+    console.log(error);
+    // ...
+  });
+  }
+
+
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-100 dark:bg-gray-900 transition-colors">
@@ -41,10 +66,10 @@ const Login = () => {
         <h2 className="mb-6 text-center text-2xl font-bold text-gray-800 dark:text-white">Login</h2>
 
         <div className="mb-4">
-          <label className="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">Email Address</label>
+          <label className={labelll}>Email Address</label>
           <input
             type="email"
-            className="w-full rounded-md border border-gray-300 p-2 bg-white dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className={inpputt}
             placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -53,10 +78,10 @@ const Login = () => {
         </div>
 
         <div className="mb-6">
-          <label className="block mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">Password</label>
+          <label className={labelll}>Password</label>
           <input
             type="password"
-            className="w-full rounded-md border border-gray-300 p-2 bg-white dark:bg-gray-700 dark:border-gray-600 dark:text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className={inpputt}
             placeholder="••••••••"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -64,14 +89,17 @@ const Login = () => {
           />
         </div>
 
-        <button
-          type="submit"
-          className="w-full rounded-md bg-blue-600 py-2 font-semibold text-white transition hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400"
-        >
-          Sign In
-        </button>
+        <button          type="submit"          className= {bttn1} >          Sign In        </button>
+
         <p className="mt-3 dark:text-white">New to this site? Please <Link className='mx-1 p-1 hover:underline border' to="/register">Sign Up</Link> </p>
+
+        <button onClick={handleGoogleLogin} class={bttng}>
+        <img src="https://www.gstatic.com/images/branding/product/1x/gsa_64dp.png" class="w-5 h-5" alt="Google Logo"/>
+          <span>Sign in with Google</span>
+      </button>
+
       </form>
+      
     </div>
   );
 };
