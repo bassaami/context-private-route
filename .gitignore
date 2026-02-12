@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# firebase config
+firebase.init.js
+
+# or if you use env files:
+.env
